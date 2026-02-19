@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS task(
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    status VARCHAR(36) CHECK (status IN ('PENDING', 'IN_PROGRESS', 'DONE', 'CANCELED')),
+    priority VARCHAR(8) CHECK (priority IN ('LOW','MEDIUM','HIGH')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
